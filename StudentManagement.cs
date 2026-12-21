@@ -1,0 +1,130 @@
+﻿using System.Text.RegularExpressions;
+using System.Transactions;
+namespace CSharpPracticeLab
+{
+    public class StudentManagement
+    {
+        public static void Main(string[] args)
+        {
+            //StudentResultManagement();
+            //Test();
+
+            var nums = new int[] { 1, 2, 3, 3, 4, 5, 6, 1, 0 }; //duplicates {1, 3}; 
+            int[] result = DSA.FindDuplicates(nums);
+            Console.WriteLine("The Repeated numbers are : "+string.Join(", ", result));
+            Console.ReadLine();
+        }
+        
+        public static int ReadMark(string prompt)
+        {
+            Console.Write(prompt);
+            bool isMarkValid = int.TryParse(Console.ReadLine(), out int mark);
+
+            if (!isMarkValid)
+            {
+                Console.WriteLine($"\nEnter a valid numeric value");
+                return ReadMark(prompt);
+            }
+
+            if (ValidateMarks(mark))
+                return mark;
+            else
+            {
+                return ReadMark(prompt);
+            }
+        }
+        public static void StudentResultManagement()
+        {
+            Console.Write("Enter Student Name: ");
+            var studentName = Console.ReadLine();
+            var validatename = ValidateStudentName(studentName??string.Empty);
+            if (validatename)
+            {
+                try
+                {
+                    var mark1 = ReadMark("Enter Mark1: ");
+                    var mark2 = ReadMark("Enter Mark2: ");
+                    var mark3 = ReadMark("Enter Mark3: ");
+                    var mark4 = ReadMark("Enter Mark4: ");
+
+                    Console.WriteLine("\n");
+                    Console.WriteLine("------ RESULT ------");
+                    Console.WriteLine($"StudentName: {studentName?.ToUpper()}");
+                    Console.WriteLine($"TotalMark: {CalculateTotalMarks(mark1, mark2, mark3, mark4)}");
+                    Console.WriteLine($"AverageMark: {CalculateAverageMark(mark1, mark2, mark3, mark4, 4)}");
+                    Console.WriteLine($"Result: {FinalResult(mark1, mark2, mark3, mark4)}");
+                }
+                catch (FormatException forEx)
+                {
+                    Console.WriteLine("Exception occurs while parsing. Please enter numeric values " + forEx.Message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Unhandled Exception: " + ex.Message);
+                }
+            }
+            else
+            {
+                StudentResultManagement();
+            }
+        }
+        public static bool ValidateStudentName(string studentname)
+        {
+            if (string.IsNullOrWhiteSpace(studentname))
+            {
+                Console.WriteLine($"StudentName should not be Empty");
+                return false;
+            }
+            string pattern = @"^[A-Za-z ]+$";
+            var isalphabets = Regex.IsMatch(studentname, pattern);
+            if (!isalphabets)
+            {
+                Console.WriteLine($"StudentName should not contains any digits or special characters");
+                return false;
+            }
+            return true;
+        }
+        public static bool ValidateMarks(int mark)
+        {
+            if (mark > 100)
+            {
+                Console.WriteLine("Individual Subjects Mark Cannot be more than 100");
+                return false;
+            }
+            if (mark < 0)
+            {
+                Console.WriteLine($"Invalid Mark. Mark should be non negative values");
+                return false;
+            }
+            return true;
+        }
+        public static double CalculateTotalMarks(int mark1, int mark2, int mark3, int mark4)
+        {
+            return mark1 + mark2 + mark3 + mark4;
+        }
+        public static double CalculateAverageMark(int mark1, int mark2, int mark3, int mark4, int totalSubjectCount)
+        {
+            return (mark1 + mark2 + mark3+ mark4) / totalSubjectCount;
+        }
+        public static string FinalResult(int mark1, int mark2, int mark3, int mark4)
+        {
+            if (mark1 >= 35 && mark2 >= 35 && mark3 >= 35)
+            {
+                return "PASS";
+            }
+            return "FAIL";
+        }
+
+        public static void Test()
+        {
+            //boxing and unboxing
+
+            //boxing
+            int number = 90;
+            object obj = number; 
+
+            //unboxing
+            int result = (int)obj;  
+        }
+    }
+}
