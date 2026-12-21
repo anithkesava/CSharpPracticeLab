@@ -9,12 +9,31 @@ namespace CSharpPracticeLab
             //StudentResultManagement();
             //Test();
 
-            var nums = new int[] { 1, 2, 3, 3, 4, 5, 6, 1, 0 }; //duplicates {1, 3}; 
-            int[] result = DSA.FindDuplicates(nums);
-            Console.WriteLine("The Repeated numbers are : "+string.Join(", ", result));
+            //var nums = new int[] { 1, 2, 3, 3, 4, 5, 6, 1, 0 }; //duplicates {1, 3}; 
+            //int[] result = DSA.FindDuplicatesByUsingHashSet(nums);
+            //Console.WriteLine("The Repeated numbers are : "+string.Join(", ", result));
+
+            //var nums = new int[] { 1, 1, 2, 3, 4, 3, 0 };
+            //var result = DSA.RemoveDuplicates(nums);
+            //Console.WriteLine("Non repeated numbers: " + string.Join(",", result));
+
+            //var array = new int[] { 1, 2, 3, 0};
+            //Console.WriteLine("IsArrayDuplicated: "+DSA.IsArrayDuplicated(array));
+
+            //var array1 = new int[] { 1, 2, 2, 3, 4 };
+            //var array2 = new int[] { 2, 2, 4, 5, 6 };
+
+            //var result = DSA.IntersectionOfTwo(array1, array2);
+            //Console.WriteLine("the Intersection numbers are: "+string.Join(",", result));
+
+            int[] nums1 = { 1, 2, 3, 4 };
+            int[] nums2 = { 1, 2, 3, 5 };
+
+            var result = DSA.IsBothSameArray(nums1, nums2);
+            Console.WriteLine("Is Both array Same: "+result);
             Console.ReadLine();
         }
-        
+
         public static int ReadMark(string prompt)
         {
             Console.Write(prompt);
@@ -37,7 +56,7 @@ namespace CSharpPracticeLab
         {
             Console.Write("Enter Student Name: ");
             var studentName = Console.ReadLine();
-            var validatename = ValidateStudentName(studentName??string.Empty);
+            var validatename = ValidateStudentName(studentName ?? string.Empty);
             if (validatename)
             {
                 try
@@ -104,7 +123,7 @@ namespace CSharpPracticeLab
         }
         public static double CalculateAverageMark(int mark1, int mark2, int mark3, int mark4, int totalSubjectCount)
         {
-            return (mark1 + mark2 + mark3+ mark4) / totalSubjectCount;
+            return (mark1 + mark2 + mark3 + mark4) / totalSubjectCount;
         }
         public static string FinalResult(int mark1, int mark2, int mark3, int mark4)
         {
@@ -121,10 +140,10 @@ namespace CSharpPracticeLab
 
             //boxing
             int number = 90;
-            object obj = number; 
+            object obj = number;
 
             //unboxing
-            int result = (int)obj;  
+            int result = (int)obj;
         }
     }
 }
