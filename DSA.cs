@@ -3,12 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 namespace CSharpPracticeLab
 {
     public class DSA
     {
-
         public static int[] FindDuplicates(int[] nums)
         {
             var dih = new Dictionary<int, int>();
@@ -23,10 +21,82 @@ namespace CSharpPracticeLab
                     dih[nums[i]]++;
                 }
             }
-
             //check if the values is more than one then all those key are presented more than a time. return that as a result
             return dih.Where(x => x.Value > 1).Select(x => x.Key).ToArray();
         }
-
+        public static int[] FindDuplicatesByUsingHashSet(int[] nums)
+        {
+            var hash = new HashSet<int>();
+            var duplicates = new HashSet<int>();
+            foreach (int num in nums)
+            {
+                if (!hash.Add(num))
+                {
+                    duplicates.Add(num);
+                }
+            }
+            return duplicates.ToArray();
+        }
+        public static int[] RemoveDuplicates(int[] nums)
+        {
+            var dih = new Dictionary<int, int>();
+            foreach (int n in nums)
+            {
+                if (!dih.ContainsKey(n))
+                    dih[n] = 1;
+                else
+                    dih[n]++;
+            }
+            return dih.Where(x => x.Value == 1).Select(x => x.Key).ToArray();
+        }
+        public static bool IsArrayDuplicated(int[] nums)
+        {
+            var hashSet = new HashSet<int>();
+            foreach (var num in nums)
+            {
+                if (!hashSet.Add(num))
+                    return true;
+            }
+            return false;
+        }
+        public static int[] IntersectionOfTwo(int[] array1, int[] array2)
+        {
+            var hash1 = UniqueElements(array1);
+            var hash2 = UniqueElements(array2);
+            var hash3 = new HashSet<int>();
+            foreach (var h in hash1)
+            {
+                if (hash2.Contains(h))
+                    hash3.Add(h);
+            }
+            return hash3.ToArray();
+        }
+        private static HashSet<int> UniqueElements(int[] array)
+        {
+            var hash = new HashSet<int>();
+            foreach (var n in array)
+            {
+                hash.Add(n);
+            }
+            return hash;
+        }
+        public static bool IsBothSameArray(int[] array1, int[] array2)
+        {
+            var hash1 = UniqueElements(array1);
+            var hash2 = UniqueElements(array2);
+            if (hash1.Count() == hash2.Count())
+            {
+                foreach (var h in hash1)
+                {
+                    if (!hash2.Contains(h))
+                        return false;
+                }
+            }
+            else
+            {
+                return false;
+            }
+            return true;
+        }
     }
 }
