@@ -133,10 +133,10 @@ namespace CSharpPracticeLab
             var hash = new HashSet<int>();
             hash.Add(number);
             var result = ExtractValuesAndSquareEmAsString(number);
-            while(result != 1 && hash.Add(result))
+            while (result != 1 && hash.Add(result))
             {
                 result = ExtractValuesAndSquareEmAsString(result);
-            }           
+            }
             return result == 1;
         }
 
@@ -168,6 +168,64 @@ namespace CSharpPracticeLab
                 sum += n * n;
             }
             return sum;
+        }
+        public static string ReverseString(string str)
+        {
+            string reverseStr = "";
+            for (int i = str.Length - 1; i >= 0; i--)
+            {
+                reverseStr += str[i];
+            }
+            return reverseStr;
+        }
+        public static int[] ReverseArray(int[] array)
+        {
+            //note: without creating new array just change the index position of an existing array. 
+            int left = 0;
+            int right = array.Length - 1;
+            while (left < right)
+            {
+                Swap(left, right, array);
+                left++;
+                right--;
+            }
+            return array;
+        }
+        private static int[] Swap(int a, int b, int[] arr)
+        {
+            int temp = arr[a];
+            arr[a] = arr[b];
+            arr[b] = temp;
+            return arr;
+        }
+        public static int[] FindIndexOfElement(int num, int[] arr)
+        {
+            var hashSet = new HashSet<int>();
+            for (int i = 0; i < arr.Length; i++)
+            {
+                if (arr[i] == num)
+                    hashSet.Add(i);
+            }
+            return hashSet.ToArray();
+        }
+        public static bool IsUniqueNumberHasDistinctFrequency(int[] arr)
+        {
+            var dih = new Dictionary<int, int>();
+            var hash = new HashSet<int>();
+
+            foreach (var ar in arr)
+            {
+                if (!dih.ContainsKey(ar))
+                    dih[ar] = 1;
+                else
+                    dih[ar]++;
+            }
+            foreach (var d in dih)
+            {
+                if (!hash.Add(d.Value))
+                    return false;
+            }
+            return true;
         }
     }
 }
