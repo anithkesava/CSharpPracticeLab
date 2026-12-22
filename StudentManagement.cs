@@ -26,11 +26,18 @@ namespace CSharpPracticeLab
             //var result = DSA.IntersectionOfTwo(array1, array2);
             //Console.WriteLine("the Intersection numbers are: "+string.Join(",", result));
 
-            int[] nums1 = { 1, 2, 3, 4 };
-            int[] nums2 = { 1, 2, 3, 5 };
+            //int[] nums1 = { 1, 2, 3, 4 };
+            //int[] nums2 = { 1, 2, 3, 5 };
 
-            var result = DSA.IsBothSameArray(nums1, nums2);
-            Console.WriteLine("Is Both array Same: "+result);
+            //var result = DSA.IsBothSameArray(nums1, nums2);
+            //Console.WriteLine("Is Both array Same: "+result);
+
+            //var nums = new int[] { 10, 5, 3, 4, 3, 5, 6 };
+            //int result = DSA.FirstRepeatedOccurrence(nums);
+            //Console.WriteLine("The First Repeated Number : "+result);
+
+            int number = 19;
+            DSA.IsHappyNumber(number);
             Console.ReadLine();
         }
 
