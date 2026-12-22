@@ -98,5 +98,76 @@ namespace CSharpPracticeLab
             }
             return true;
         }
+        public static int FirstRepeatedElement(int[] array)
+        {
+            var dih = new Dictionary<int, int>();
+            foreach (int n in array)
+            {
+                if (!dih.ContainsKey(n))
+                    dih[n] = 1;
+                else
+                    dih[n]++;
+            }
+            foreach (int arr in array)
+            {
+                if (dih[arr] > 1)
+                    return arr;
+            }
+            return -1;
+        }
+
+        public static int FirstRepeatedOccurrence(int[] array)
+        {
+            var dih = new Dictionary<int, int>();
+            foreach (int n in array)
+            {
+                if (dih.ContainsKey(n))
+                    return n;
+                else
+                    dih[n] = 1;
+            }
+            return -1;
+        }
+        public static bool IsHappyNumber(int number)
+        {
+            var hash = new HashSet<int>();
+            hash.Add(number);
+            var result = ExtractValuesAndSquareEmAsString(number);
+            while(result != 1 && hash.Add(result))
+            {
+                result = ExtractValuesAndSquareEmAsString(result);
+            }           
+            return result == 1;
+        }
+
+
+        /*
+        public static int ExtractValuesAndSquareEm(int number)
+        {
+            //for example: given number is 19. 
+
+            int sum = 0;
+
+            while (number > 0)
+            {
+                int digit = number % 10; // 9
+                sum += digit * digit; //  9x9 = 81
+                number = number / 10; // 1
+            }
+
+            return sum;
+        }
+        */
+        public static int ExtractValuesAndSquareEmAsString(int num)
+        {
+            string numStr = num.ToString();
+            int sum = 0;
+            for (int i = 0; i < numStr.Length; i++)
+            {
+                int n = int.Parse(numStr[i].ToString());
+                sum += n * n;
+            }
+            return sum;
+        }
     }
 }
