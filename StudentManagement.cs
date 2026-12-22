@@ -36,8 +36,22 @@ namespace CSharpPracticeLab
             //int result = DSA.FirstRepeatedOccurrence(nums);
             //Console.WriteLine("The First Repeated Number : "+result);
 
-            int number = 19;
-            DSA.IsHappyNumber(number);
+            //int number = 19;
+            //DSA.IsHappyNumber(number);
+
+            //string name = "JOHN";
+            //Console.WriteLine("the reversed string: "+ DSA.ReverseString(name));
+
+            //var array = new int[] { 98, 2, 12, 54, 0, 1 };
+            //var result = DSA.ReverseArray(array);
+            //Console.WriteLine("ReversedArray: "+string.Join(",", result));
+
+            //var arr = new int[] { 1, 2, 3, 4, 1 };
+            //int number = 10;
+            //Console.WriteLine($"The indices of the number {number} are: {string.Join(", ", DSA.FindIndexOfElement(number,arr))}"); 
+
+            var arr = new int[] { 1, 1, 2, 2, 3 };
+            DSA.IsUniqueNumberHasDistinctFrequency(arr);
             Console.ReadLine();
         }
 
