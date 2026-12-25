@@ -1,10 +1,11 @@
-﻿using System.Text.RegularExpressions;
+﻿using Multiple_Inheritance;
+using System.Text.RegularExpressions;
 using System.Transactions;
 namespace CSharpPracticeLab
 {
-    public class StudentManagement
+    public class Global
     {
-        public static void Main(string[] args)
+        public static void NotMain(string[] args)
         {
             //StudentResultManagement();
             //Test();
@@ -50,8 +51,23 @@ namespace CSharpPracticeLab
             //int number = 10;
             //Console.WriteLine($"The indices of the number {number} are: {string.Join(", ", DSA.FindIndexOfElement(number,arr))}"); 
 
-            var arr = new int[] { 1, 1, 2, 2, 3 };
-            DSA.IsUniqueNumberHasDistinctFrequency(arr);
+            //var arr = new int[] { 1, 1, 2, 2, 3 };
+            //DSA.IsUniqueNumberHasDistinctFrequency(arr);
+
+            //class and object
+            //Car car1 = new Car();
+            //car1.Speed = 100;
+
+            //Car car2 = car1;
+            //car2.Speed = 200;
+
+            //Console.WriteLine(car1.Speed);
+            //Console.WriteLine(car2.Speed);
+
+
+            Animal animal = new Dog();
+            Dog dog = (Dog)animal;
+            
             Console.ReadLine();
         }
 
