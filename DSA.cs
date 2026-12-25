@@ -228,4 +228,9 @@ namespace CSharpPracticeLab
             return true;
         }
     }
+
+    public class Car
+    {
+        public int Speed { get; set; }
+    }
 }
