@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Threading.Tasks.Dataflow;
@@ -37,10 +38,25 @@ namespace CSharpPracticeLab
             //IEnumerable<int> nums = new List<int> { 10, 20, 20, 1, 90, 23 };
             //var evenNumbers50 = Enumerable.Range(1, 50).Where(x => x % 2 == 0).ToList();
 
-            var _employees = AssignEmployee();
-            FindSecondHighestSalary(_employees);
+            //var _employees = AssignEmployee();
+            //FindSecondHighestSalary(_employees);
 
             //Console.WriteLine(string.Join(",", evenNumbers50));
+            List<int> numbers = new List<int> { 10, 10, 30, 30, 20, 40, 10, 50, 20, 20 };
+            //var nums = FindDuplicateNumbers(numbers);
+            //foreach (var n in nums)
+            //{
+            //    if (n.Value > 1)
+            //        Console.WriteLine($"number: {n.Key} and its frequencies: {n.Value}");
+            //}
+
+            //FindMaximumFrequencyNumber(numbers);
+            //FindTopTwoFreqNumbers(numbers);
+            var employee = AssignEmployee();
+            var department = AssignDepartment();
+            //EmployeeDepartment(employee, department);
+
+            FindDepartmentAverageSalary(employee, department);
             Console.ReadLine();
         }
         public static List<int> FindDuplicatesByLinq(List<int> nums)
@@ -137,39 +153,39 @@ namespace CSharpPracticeLab
             var _employees = AssignEmployee();
             return _employees.Where(x => x.Salary > 50000).Select(x => x.Name).ToList();
         }
-        public static void GroupByDepartment()
-        {
-            var _employees = AssignEmployee();
-            var grouped = _employees.GroupBy(x => x.Department);
-            foreach (var group in grouped)
-            {
-                Console.WriteLine("DepartmentName: " + group.Key);
-                Console.WriteLine("Employees: ");
-                foreach (var g in group)
-                {
-                    Console.WriteLine(g.Name);
-                }
-            }
-        }
-        public static void HighestSalaryInDepartment()
-        {
-            var _employees = AssignEmployee();
-            var grouped = _employees.GroupBy(x => x.Department);
-            foreach (var group in grouped)
-            {
-                //approach 1:
-                //Console.WriteLine("Department Name: " + group.Key);
-                //double max = group.Max(x => x.Salary);
-                //Console.WriteLine("Maximum Salary: " + max);
-                //var employees = group.Where(x => x.Salary == max).Select(x => x.Name).ToList();
-                //Console.WriteLine("Employee(s) name: "+string.Join(",", employees)+"\n");
-                //appproach 2: 
-                var highestPaidEmployee = group.OrderByDescending(x => x.Salary).First();
-                Console.WriteLine("DepartmentName: " + group.Key);
-                Console.WriteLine($"HighestSalary: {highestPaidEmployee.Salary}");
-                Console.WriteLine($"EmployeeName: {highestPaidEmployee.Name}");
-            }
-        }
+        //public static void GroupByDepartment()
+        //{
+        //    var _employees = AssignEmployee();
+        //    var grouped = _employees.GroupBy(x => x.Department);
+        //    foreach (var group in grouped)
+        //    {
+        //        Console.WriteLine("DepartmentName: " + group.Key);
+        //        Console.WriteLine("Employees: ");
+        //        foreach (var g in group)
+        //        {
+        //            Console.WriteLine(g.Name);
+        //        }
+        //    }
+        //}
+        //public static void HighestSalaryInDepartment()
+        //{
+        //    var _employees = AssignEmployee();
+        //    var grouped = _employees.GroupBy(x => x.Department);
+        //    foreach (var group in grouped)
+        //    {
+        //        //approach 1:
+        //        //Console.WriteLine("Department Name: " + group.Key);
+        //        //double max = group.Max(x => x.Salary);
+        //        //Console.WriteLine("Maximum Salary: " + max);
+        //        //var employees = group.Where(x => x.Salary == max).Select(x => x.Name).ToList();
+        //        //Console.WriteLine("Employee(s) name: "+string.Join(",", employees)+"\n");
+        //        //appproach 2: 
+        //        var highestPaidEmployee = group.OrderByDescending(x => x.Salary).First();
+        //        Console.WriteLine("DepartmentName: " + group.Key);
+        //        Console.WriteLine($"HighestSalary: {highestPaidEmployee.Salary}");
+        //        Console.WriteLine($"EmployeeName: {highestPaidEmployee.Name}");
+        //    }
+        //}
         public static void EmployeeNameStartWith(char a)
         {
             var _employees = AssignEmployee();
@@ -209,17 +225,86 @@ namespace CSharpPracticeLab
             if (employee.Any(x => x.Salary == secondHighestSal))
             {
                 var emplList = employee.Where(x => x.Salary == secondHighestSal);
-                foreach(var emp in emplList)
+
+                foreach (var emp in emplList)
                 {
-                    Console.WriteLine("Second Highest Salary: "+emp.Salary);
-                    Console.WriteLine("EmployeeName: "+emp.Name);
+                    Console.WriteLine("Second Highest Salary: " + emp.Salary);
+                    Console.WriteLine("EmployeeName: " + emp.Name);
                 }
-            }                 
+            }
             else
             {
                 Console.WriteLine("there is no second highest salary");
             }
 
         }
+        public static Dictionary<int, int> FindDuplicateNumbers(List<int> nums)
+        {
+            return nums.GroupBy(x => x).ToDictionary(x => x.Key, x => x.Count());
+        }
+        public static void FindMaximumFrequencyNumber(List<int> nums)
+        {
+            //if multiple number have same frequency then return all of them.
+            var maxFreq = nums.GroupBy(x => x).Max(x => x.Count());
+
+            var num = nums.GroupBy(x => x).Where(x => x.Count() == maxFreq).Select(x => x.Key).ToList();
+            Console.WriteLine("Numbers: " + string.Join(",", num));
+            Console.WriteLine("Maximum Frequency: " + maxFreq);
+        }
+        public static void FindTopTwoFreqNumbers(List<int> nums)
+        {
+            var grouped = nums.GroupBy(x => x);
+            int topfreq = grouped.Max(x => x.Count());
+            int secondtopfreq = grouped.OrderByDescending(x => x.Count()).DistinctBy(x => x.Count()).Select(x => x.Count()).Skip(1).Take(1).FirstOrDefault();
+
+            var list = grouped.Where(x => x.Count() == topfreq || x.Count() == secondtopfreq).Select(x => x.Key).ToList();
+            Console.WriteLine("the top two frequency elements are: " + string.Join(",", list));
+        }
+        public static void EmployeeDepartment(List<Employee> employees, List<Department> departments)
+        {
+            var empDept = from emp in employees
+                          join dept in departments on emp.DepartmentId equals dept.Id
+                          select new
+                          {
+                              EmployeeName = emp.Name,
+                              DepartmentName = dept.DepartmentName,
+                              Salary = emp.Salary
+                          };
+            foreach (var q in empDept)
+            {
+                Console.WriteLine("EmployeeName: " + q.EmployeeName);
+                Console.WriteLine("DepartmentName: " + q.DepartmentName);
+                Console.WriteLine("\n");
+            }
+
+
+        }
+
+        public static void FindDepartmentAverageSalary(List<Employee> employees, List<Department> departments)
+        {
+            var query = from emp in employees
+                        join dep in departments
+                        on emp.DepartmentId equals dep.Id
+                        group emp by dep.DepartmentName into grouped
+                        let averageSalary = grouped.Average(x => x.Salary)
+                        from e in grouped
+                        where e.Salary > averageSalary
+                        select new
+                        {
+                            EmployeeName = e.Name,
+                            EmployeeSalary = e.Salary,
+                            DepartmentName = grouped.Key,
+                            DepartmentAverageSalary = averageSalary
+                        };
+            foreach(var q in query)
+            {
+                Console.WriteLine("EmployeeName: "+q.EmployeeName);
+                Console.WriteLine("EmployeeSalary: "+q.EmployeeSalary);
+                Console.WriteLine("DepartmentName: "+q.DepartmentName);
+                Console.WriteLine("DepartmentAverageSalary: "+q.DepartmentAverageSalary);
+            }
+                       
+        }
+
     }
 }
