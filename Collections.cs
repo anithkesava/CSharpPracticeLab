@@ -42,7 +42,7 @@ namespace CSharpPracticeLab
             //FindSecondHighestSalary(_employees);
 
             //Console.WriteLine(string.Join(",", evenNumbers50));
-            List<int> numbers = new List<int> { 10, 10, 30, 30, 20, 40, 10, 50, 20, 20 };
+            //List<int> numbers = new List<int> { 10, 10, 30, 30, 20, 40, 10, 50, 20, 20 };
             //var nums = FindDuplicateNumbers(numbers);
             //foreach (var n in nums)
             //{
@@ -52,11 +52,14 @@ namespace CSharpPracticeLab
 
             //FindMaximumFrequencyNumber(numbers);
             //FindTopTwoFreqNumbers(numbers);
-            var employee = AssignEmployee();
-            var department = AssignDepartment();
+            //var employee = AssignEmployee();
+            //var department = AssignDepartment();
             //EmployeeDepartment(employee, department);
+            //FindDepartmentAverageSalary(employee, department);
 
-            FindDepartmentAverageSalary(employee, department);
+            //PracticeLinqProblems();
+
+            PracticeLinqProblemsLevelII();
             Console.ReadLine();
         }
         public static List<int> FindDuplicatesByLinq(List<int> nums)
@@ -296,15 +299,188 @@ namespace CSharpPracticeLab
                             DepartmentName = grouped.Key,
                             DepartmentAverageSalary = averageSalary
                         };
+            foreach (var q in query)
+            {
+                Console.WriteLine("EmployeeName: " + q.EmployeeName);
+                Console.WriteLine("EmployeeSalary: " + q.EmployeeSalary);
+                Console.WriteLine("DepartmentName: " + q.DepartmentName);
+                Console.WriteLine("DepartmentAverageSalary: " + q.DepartmentAverageSalary);
+            }
+
+        }
+        public static void FindGroupObject(List<Employee> employees, List<Department> departments)
+        {
+            var query = from emp in employees
+                        join dep in departments
+                        on emp.DepartmentId equals dep.Id
+                        group emp by dep.DepartmentName into grouped
+                        select new
+                        {
+                            DepartmentName = grouped.Key,
+                            GroupObject = grouped.ToList()
+                        };
+            //the grouped object contains the employee model properties. 
+        }
+        public static void PracticeLinqProblems()
+        {
+            //var numbers = Enumerable.Range(1, 20).ToList();
+
+            //1, Group numbers by their value and display each group.
+            //var query = from n in numbers
+            //            group n by n into grouped
+            //            select new
+            //            {
+            //                groupNumber = grouped.Key,
+            //                nums = grouped.ToList()
+            //            };
+            //foreach(var g in query)
+            //{
+            //    Console.WriteLine("Group number: "+g.groupNumber);
+            //    Console.WriteLine(string.Join(",", g.nums));
+            //}
+
+            //2, Group numbers into even and odd groups.
+
+            //var query = from nums in numbers
+            //            group nums by nums % 2 == 0 into evenNumbers
+            //            select new
+            //            {
+            //                evenNos = evenNumbers.Key,
+            //                groupObject = evenNumbers.ToList() 
+            //            };
+            //foreach (var q in query)
+            //{
+            //    if(q.evenNos)
+            //        Console.WriteLine("Even numbers: "+string.Join(",", q.groupObject));
+            //    else
+            //        Console.WriteLine("Odd numbers: "+string.Join(",", q.groupObject));
+            //}
+            //how evenNumbers will be having both groups odd and even ??
+            //the key - nums % 2 == 0 return two possibility either true or false so it created two groups based on that. 
+
+
+            //Calculate the square of every number and return only squares greater than 500
+            List<int> numbers = new List<int> { 10, 20, 10, 30, 20, 10, 40, 30, 50, 20 };
+            //var squaredNumbers = numbers.Select(x => x * x).Where(x=>x>500).Distinct().ToList();
+            //var query = from n in numbers
+            //            group n by n * n into grouped
+            //            let squareNumbers = grouped.Key
+            //            where  squareNumbers > 500
+            //            select new
+            //            {
+            //                result = squareNumbers 
+            //            };
+
+            var query = from n in numbers
+                        group n by n / 3 into grouped
+                        select new
+                        {
+                            groupByremainders = grouped.Key,
+                            numbers = grouped.Average(x => x)
+                        };
+            //foreach(var q in query)
+            //{
+            //    Console.WriteLine("the remainders: "+q.groupByremainders);
+            //    Console.WriteLine("the numbers: "+string.Join(",", q.numbers));
+            //}
+
+            foreach (var q in query)
+            {
+                Console.WriteLine("the remainders: " + q.groupByremainders);
+                Console.WriteLine("the average: " + q.numbers);
+            }
+
+
+        }
+        public static void PracticeLinqProblemsLevelII()
+        {
+            var numbers = new List<int> { 1, 2, 3, 4, 5 };
+            var names = new List<string> { "Rahul", "Kumar", "Arun", "Priya", "Riya", "AshokPillar" };
+
+            //q1. Match numbers with names based on their lengths.
+            //var query = from num in numbers
+            //            join name in names
+            //            on num equals name.Length
+            //            select new
+            //            {
+            //                NameMatchWithNumber = name
+            //            };
+            //Console.WriteLine("matching names: "+ string.Join(",", query.Select(x=>x.NameMatchWithNumber)));
+
+            //q2. Group Names based on their first character
+            //var query = from name in names
+            //            group name by name[0] into firstcharacter
+            //            select new
+            //            {
+            //                FirstCharacter = firstcharacter.Key,
+            //                Names = firstcharacter.Select(x => x)
+            //            };
+            //foreach(var result in query)
+            //{
+            //    Console.WriteLine("First Character: "+result.FirstCharacter);
+            //    Console.WriteLine("Names: "+string.Join(",", result.Names));
+            //}
+
+            //q3. Return the names who name length is greater than average name length
+            //var result = from name in names
+            //             let averageNameLength = names.Average(x => x.Length)
+            //             where name.Length > averageNameLength
+            //             select new
+            //             {
+            //                 AverageNameLength = averageNameLength,
+            //                 NameLengthGreaterThanAverage = name
+            //             };
+
+            ////method syntax: 
+            //var query = names.Where(x => x.Length > names.Average(n => n.Length)).Select(n => n).ToList();
+
+            //q4. group numbers by odd/even and return the count of each group. 
+
+            //var query = from num in numbers
+            //            group num by num % 2 == 0 into grouped
+            //            select new
+            //            {
+            //                keyValue = grouped.Key ,
+            //                GroupCount = grouped.Count()
+            //            };
+            //foreach(var q in query)
+            //{
+            //    if(q.keyValue)
+            //        Console.WriteLine("Even number count: "+q.GroupCount);
+            //    else
+            //        Console.WriteLine("Odd number count: "+q.GroupCount);
+            //}
+
+            //q5. find all the pair of numbers whose sum is 6. 
+
+            //int target = 6;
+            //var query = from num1 in numbers
+            //            from num2 in numbers
+            //            where num1 < num2 && num1 + num2 == target
+            //            select new
+            //            {
+            //                firstNumber = num1,
+            //                secondNumber = num2
+            //            };
+            //foreach(var q in query)
+            //{
+            //    Console.WriteLine($"({q.firstNumber}, {q.secondNumber})");
+            //}
+            //q6. group names by length and return the group which contains more than one name. 
+
+            var query = from name in names
+                        group name by name.Length into grouped
+                        where grouped.Count() > 1
+                        select new
+                        {
+                            NameLength = grouped.Key,
+                            Names = grouped.Select(n=>n)
+                        };
             foreach(var q in query)
             {
-                Console.WriteLine("EmployeeName: "+q.EmployeeName);
-                Console.WriteLine("EmployeeSalary: "+q.EmployeeSalary);
-                Console.WriteLine("DepartmentName: "+q.DepartmentName);
-                Console.WriteLine("DepartmentAverageSalary: "+q.DepartmentAverageSalary);
+                Console.WriteLine($"Name length: {q.NameLength}");
+                Console.WriteLine($"Names: {string.Join(",", q.Names)}");
             }
-                       
         }
-
     }
 }
