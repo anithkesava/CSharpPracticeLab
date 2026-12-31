@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Threading.Tasks.Dataflow;
+using System.Xml.XPath;
 namespace CSharpPracticeLab
 {
     public class Collections
@@ -59,7 +60,7 @@ namespace CSharpPracticeLab
 
             //PracticeLinqProblems();
 
-            PracticeLinqProblemsLevelII();
+            PracticeLinqProblemsLevelIII();
             Console.ReadLine();
         }
         public static List<int> FindDuplicatesByLinq(List<int> nums)
@@ -321,7 +322,7 @@ namespace CSharpPracticeLab
                         };
             //the grouped object contains the employee model properties. 
         }
-        public static void PracticeLinqProblems()
+        public static void PracticeLinqProblemsLevelI()
         {
             //var numbers = Enumerable.Range(1, 20).ToList();
 
@@ -474,13 +475,73 @@ namespace CSharpPracticeLab
                         select new
                         {
                             NameLength = grouped.Key,
-                            Names = grouped.Select(n=>n)
+                            Names = grouped.Select(n => n)
                         };
-            foreach(var q in query)
+            foreach (var q in query)
             {
                 Console.WriteLine($"Name length: {q.NameLength}");
                 Console.WriteLine($"Names: {string.Join(",", q.Names)}");
             }
+        }
+        public static void PracticeLinqProblemsLevelIII()
+        {
+            //q1. find the top 2 distinct frequency and return all the numbers of it. 
+            //var numbers = new List<int> { 2, 5, 3, 2, 8, 5, 9, 3, 2, 8, 10, 5 };
+            var numbers = new List<int> { 1, 10, 100, 19, 20, 22, 32, 33, 30, 40, 4 };
+            //var grouped = numbers.GroupBy(x => x);
+            //var top2 = grouped.Select(x => new
+            //{
+            //    Key = x.Key,
+            //    Value = x.Count()
+            //}).OrderByDescending(x => x.Value).Select(x => x.Value).Distinct().Take(2).ToList();
+
+
+            //foreach (var top in top2)
+            //{
+            //    var topFreqElements = grouped.Where(x => x.Count() == top).Select(x => x.Key).ToList();
+            //    Console.WriteLine($"top frequency : {top}, it elements: {string.Join(",", topFreqElements)}");
+            //}
+
+            //q2. find the numbers whose frequency is greater than average frequency. 
+
+            //var NumFreq = numbers.GroupBy(x => x).ToDictionary(x=>x.Key, x=>x.Count());
+            //var averageFreq = NumFreq.Average(x => x.Value);
+            //var MoreFreqThanAvg = NumFreq.Where(x => x.Value > averageFreq).Select(x => x.Key).ToList();
+
+            //var query = from num in numbers
+            //            group num by num into grouped
+            //            let averageFrequency = numbers.GroupBy(x=>x).Average(x=>x.Count())
+            //            where grouped.Count() > averageFrequency
+            //            select new
+            //            {
+            //                Number = grouped.Key,
+            //                Frequency = grouped.Count(),
+            //                AverageFreq = averageFrequency
+            //            };
+            //foreach(var q in query)
+            //{
+            //    Console.WriteLine($"number; {q.Number}");
+            //    Console.WriteLine($"Frequenct: {q.Frequency}");
+            //}
+
+            //q3. Group numbers by their first digit and find the highest number in each group.
+
+            var query = from num in numbers
+                        group num by num.ToString()[0] into grouped
+                        select new
+                        {
+                            FirstDigit = grouped.Key,
+                            HighestNumber = grouped.Max(x => x),
+                            Group = grouped
+                        };
+
+            foreach(var q in query)
+            {
+                Console.WriteLine($"First Digit: {q.FirstDigit}");
+                Console.WriteLine($"Highest Number: {q.HighestNumber}");
+                Console.WriteLine($"Group: {string.Join(",", q.Group)}");
+            }
+
         }
     }
 }
